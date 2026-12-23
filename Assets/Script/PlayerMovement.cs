@@ -1,7 +1,6 @@
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
-[RequireComponent(typeof(Animator))]
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -10,15 +9,20 @@ public class PlayerMovement : MonoBehaviour
     public float jumpHeight = 1.2f;
     public float gravity = -15f;
 
+    [Header("Animation")]
+    public Animator animator; // Drag Remy from Hierarchy directly into this slot in the Inspector
+
     private CharacterController controller;
-    private Animator animator;
     private Vector3 verticalVelocity;
-    private bool canMove = false; // Locked until typewriter intro finishes
+    private bool canMove = false;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
-        animator = GetComponent<Animator>();
+        if (animator == null)
+        {
+            Debug.LogError("Animator slot is empty! Drag Remy into the Animator field on Player.");
+        }
     }
 
     void Update()
@@ -39,11 +43,11 @@ public class PlayerMovement : MonoBehaviour
 
             // Move the character forward
             controller.Move(moveInput * moveSpeed * Time.deltaTime);
-            animator.SetFloat("Speed", 1f); // Triggers Walking animation
+            if (animator != null) animator.SetFloat("Speed", 1f); // Triggers Walking animation
         }
         else
         {
-            animator.SetFloat("Speed", 0f); // Returns to Breathing Idle
+            if (animator != null) animator.SetFloat("Speed", 0f); // Returns to Breathing Idle
         }
 
         // Jump & Grounded Gravity Logic
@@ -64,8 +68,8 @@ public class PlayerMovement : MonoBehaviour
     // Called by TypeWriterEffect script the moment the typewriter finishes
     public void WakeUpAndPlay()
     {
-        animator.SetTrigger("WakeUp");
-        
+        if (animator != null) animator.SetTrigger("WakeUp");
+
         // Wait for the get-up animation duration (approx 2.5 seconds) before unlocking controls
         Invoke(nameof(EnableControl), 2.5f);
     }
