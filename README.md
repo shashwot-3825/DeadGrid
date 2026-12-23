@@ -40,13 +40,13 @@ into the game's core mechanics, physics interactions, and level progression.
 
 --------------------------------------------------------------------------------
 
-- Game Engine & Rendering: Unity 6 utilizing the Universal Render Pipeline (URP) 
+- Game Engine & Rendering: Unity 6 (6.6 specifically for now may have to revert to 6.3 for long term stability ) utilizing the Universal Render Pipeline (URP) 
 
   for real-time lighting, shadow mapping, and post-processing.
 
 - Programming Language: C# (Object-Oriented Programming, Event-Driven Architecture)
 
-- Runtime & Framework: .NET SDK
+- Runtime & Framework: .NET SDK (Version 10 or newer)
 
 - Integrated Development Environment (IDE): Visual Studio Code (with C# Dev Kit)
 
